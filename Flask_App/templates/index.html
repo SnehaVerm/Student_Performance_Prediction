@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Student Grade Predictor</h1>
+        <p class="subtitle">Fill in the details below to predict your final grade</p>
+
+        <!-- Error Display -->
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+
+            <!-- ===== Row 1: Percentage & Study Hours ===== -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="current_percentage">Current Percentage (0–100)</label>
+                    <input type="number" id="current_percentage" name="current_percentage" 
+                           placeholder="e.g. 85" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="study_hours">Study Hours per Week</label>
+                    <input type="number" id="study_hours" name="study_hours" 
+                           placeholder="e.g. 14" min="0" max="168" required>
+                </div>
+            </div>
+
+            <!-- ===== Section: ATTENDANCE & PERSONAL ===== -->
+            <div class="section-title">📋 ATTENDANCE & PERSONAL</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="classes_missed">Number of Classes Missed</label>
+                    <input type="number" id="classes_missed" name="classes_missed" 
+                           placeholder="e.g. 4" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Student Age</label>
+                    <input type="number" id="age" name="age" 
+                           placeholder="e.g. 17" min="10" max="25" required>
+                </div>
+            </div>
+
+            <!-- ===== Section: FAMILY BACKGROUND ===== -->
+            <div class="section-title">👪 FAMILY BACKGROUND</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="parental_edu">Parental Education Level</label>
+                    <select id="parental_edu" name="parental_edu" required>
+                        <option value="0">None</option>
+                        <option value="1">High School</option>
+                        <option value="2">Some College</option>
+                        <option value="3">Bachelor's Degree</option>
+                        <option value="4">Higher Education</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="parental_support">Parental Support Level</label>
+                    <select id="parental_support" name="parental_support" required>
+                        <option value="0">None</option>
+                        <option value="1">Moderate</option>
+                        <option value="2">High</option>
+                        <option value="3">Very High</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ===== Section: OTHER DETAILS ===== -->
+            <div class="section-title">📌 OTHER DETAILS</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ethnicity">Ethnicity Group</label>
+                    <select id="ethnicity" name="ethnicity" required>
+                        <option value="A">Group A</option>
+                        <option value="B">Group B</option>
+                        <option value="C">Group C</option>
+                        <option value="D">Group D</option>
+                        <option value="E">Group E</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="private_tutoring">Private Tutoring</label>
+                    <select id="private_tutoring" name="private_tutoring" required>
+                        <option value="1">Yes</option>
+                        <option value="0" selected>No</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ===== Section: EXTRACURRICULAR ACTIVITIES ===== -->
+            <div class="section-title">⚽ EXTRACURRICULAR ACTIVITIES</div>
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="extracurricular" value="Sports">
+                    <span class="checkmark"></span>
+                    Sports
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="extracurricular" value="Music">
+                    <span class="checkmark"></span>
+                    Music
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="extracurricular" value="Volunteering">
+                    <span class="checkmark"></span>
+                    Volunteering
+                </label>
+            </div>
+
+            <!-- ===== Submit Button ===== -->
+            <button type="submit" class="predict-btn">Predict My Grade</button>
+        </form>
+    </div>
+</body>
+</html>

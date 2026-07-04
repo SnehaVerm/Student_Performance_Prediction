@@ -1,0 +1,726 @@
+/* =============================================
+   STUDENT PERFORMANCE PREDICTOR - COMPLETE STYLES
+   Capstone Project AIML 2026
+   MNNIT Allahabad
+   ============================================= */
+
+/* ----- 1. RESET & BASE ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* ----- 2. CONTAINER ----- */
+.container {
+    max-width: 780px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 40px 45px;
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    transition: 0.3s;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- 3. HEADINGS ----- */
+h1 {
+    font-size: 32px;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+/* ----- 4. ERROR MESSAGE ----- */
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+    border-left: 5px solid #ef4444;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* ----- 5. FORM ROWS ----- */
+.form-row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 180px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 15px;
+    background: white;
+    transition: 0.25s ease;
+    color: #0f172a;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+/* Remove dropdown arrow for cleaner look */
+.form-group select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 40px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+/* Input placeholders */
+.form-group input::placeholder {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* ----- 6. SECTION TITLES ----- */
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #475569;
+    margin: 25px 0 12px 0;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, #e2e8f0, transparent);
+}
+
+/* ----- 7. CUSTOM CHECKBOXES ----- */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #f8fafc;
+    padding: 18px 22px;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    margin-top: 4px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: #1e293b;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.checkbox-label:hover {
+    color: #667eea;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #667eea;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.checkbox-label input[type="checkbox"]:hover {
+    transform: scale(1.1);
+}
+
+/* ----- 8. SUBMIT BUTTON (Index Page) ----- */
+.predict-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.predict-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 28px rgba(102, 126, 234, 0.5);
+}
+
+.predict-btn:active {
+    transform: scale(0.97);
+}
+
+/* =============================================
+   RESULT PAGE SPECIFIC STYLES
+   ============================================= */
+
+.result-container {
+    max-width: 750px;
+}
+
+/* Back Link */
+.back-link {
+    text-decoration: none;
+    color: #667eea;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+    color: #5a67d8;
+}
+
+/* ----- 9. SCORE CARD ----- */
+.score-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #f8fafc;
+    padding: 25px 30px;
+    border-radius: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    border: 2px solid #e2e8f0;
+}
+
+.score-circle {
+    width: 130px;
+    height: 130px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.score-number {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.score-status h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #1e293b;
+}
+
+.model-badge {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 4px 14px;
+    border-radius: 50px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+/* ----- 10. PROGRESS BAR ----- */
+.progress-section {
+    margin: 25px 0;
+}
+
+.progress-section label {
+    font-weight: 600;
+    color: #334155;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 32px;
+    background: #e2e8f0;
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 18px;
+    transition: width 1.2s ease-in-out;
+    border-radius: 50px;
+    min-width: 30px;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* ----- 11. SUMMARY SECTION ----- */
+.summary-section {
+    margin: 30px 0;
+    background: #f1f5f9;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.summary-section h3 {
+    margin-top: 0;
+    color: #1e293b;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.summary-item {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    border-left: 3px solid #667eea;
+}
+
+.summary-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.summary-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 2px;
+}
+
+/* ----- 12. ACTION BUTTONS (Result Page) ----- */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.predict-again-btn,
+.print-btn {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.predict-again-btn {
+    background: #1e293b;
+    color: white;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, 0.3);
+}
+
+.predict-again-btn:hover {
+    background: #0f172a;
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.4);
+}
+
+.print-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.print-btn:hover {
+    background: #cbd5e1;
+    transform: scale(1.02);
+}
+
+/* ----- 13. FOOTER ----- */
+.footer-text {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+}
+
+/* =============================================
+   PRINT STYLES (For result page)
+   ============================================= */
+@media print {
+    body {
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .container {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        padding: 20px !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+    }
+    
+    .predict-again-btn,
+    .print-btn,
+    .back-link {
+        display: none !important;
+    }
+    
+    .score-circle {
+        background: #667eea !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .progress-bar-fill {
+        background: #667eea !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .container {
+        animation: none !important;
+    }
+    
+    .score-circle {
+        animation: none !important;
+    }
+}
+
+/* =============================================
+   RESPONSIVE DESIGN
+   ============================================= */
+
+/* Tablets and small laptops */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 25px;
+        border-radius: 24px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    .score-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .score-circle {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .score-number {
+        font-size: 36px;
+    }
+    
+    .score-status h2 {
+        font-size: 24px;
+    }
+    
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+    
+    .container {
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .form-group {
+        min-width: 100%;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+    
+    .section-title {
+        font-size: 14px;
+        margin: 18px 0 10px 0;
+    }
+    
+    .checkbox-group {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+    
+    .checkbox-label {
+        font-size: 14px;
+    }
+    
+    .predict-btn {
+        font-size: 17px;
+        padding: 14px;
+        margin-top: 20px;
+    }
+    
+    /* Result page mobile */
+    .score-card {
+        gap: 15px;
+        padding: 16px;
+    }
+    
+    .score-circle {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .score-number {
+        font-size: 30px;
+    }
+    
+    .score-label {
+        font-size: 13px;
+    }
+    
+    .score-status h2 {
+        font-size: 20px;
+    }
+    
+    .model-badge {
+        font-size: 12px;
+        padding: 3px 12px;
+    }
+    
+    .progress-bar-bg {
+        height: 26px;
+    }
+    
+    .progress-bar-fill {
+        font-size: 12px;
+        padding-right: 12px;
+    }
+    
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    
+    .summary-item {
+        padding: 8px 12px;
+    }
+    
+    .summary-value {
+        font-size: 14px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .predict-again-btn,
+    .print-btn {
+        min-width: 100%;
+    }
+    
+    .footer-text {
+        font-size: 10px;
+        margin-top: 20px;
+        padding-top: 12px;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 400px) {
+    .container {
+        padding: 14px 12px;
+    }
+    
+    h1 {
+        font-size: 18px;
+    }
+    
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .score-circle {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .score-number {
+        font-size: 26px;
+    }
+    
+    .score-status h2 {
+        font-size: 18px;
+    }
+}
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+.text-center { text-align: center; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.hidden { display: none; }
+
+/* Smooth scroll for better UX */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+    background: #667eea;
+    color: white;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #5a67d8;
+}

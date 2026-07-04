@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container result-container">
+
+        <!-- Back Button -->
+        <a href="/" class="back-link">← Back to Form</a>
+
+        <h1>📊 Your Prediction Result</h1>
+        <p class="subtitle">Here's your estimated final grade based on the provided data</p>
+
+        <!-- ===== SCORE CIRCLE ===== -->
+        <div class="score-card">
+            <div class="score-circle">
+                <span class="score-number">{{ prediction }}</span>
+                <span class="score-label">/ 20</span>
+            </div>
+            <div class="score-status">
+                <h2>{{ performance }}</h2>
+                <p class="model-badge">🤖 {{ model_used }}</p>
+            </div>
+        </div>
+
+        <!-- ===== PROGRESS BAR ===== -->
+        <div class="progress-section">
+            <label>Performance Scale</label>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: {{ (prediction / 20) * 100 }}%;">
+                    {{ (prediction / 20) * 100 | round(0) }}%
+                </div>
+            </div>
+            <div class="progress-labels">
+                <span>0 (Fail)</span>
+                <span>10 (Average)</span>
+                <span>20 (Excellent)</span>
+            </div>
+        </div>
+
+        <!-- ===== INPUT SUMMARY ===== -->
+        <div class="summary-section">
+            <h3>📝 Input Summary</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-label">Current Percentage</span>
+                    <span class="summary-value">{{ current_percentage }}%</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Study Hours/Week</span>
+                    <span class="summary-value">{{ study_hours }} hrs</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Classes Missed</span>
+                    <span class="summary-value">{{ classes_missed }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Age</span>
+                    <span class="summary-value">{{ age }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Parental Education</span>
+                    <span class="summary-value">{{ parental_edu_label }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Parental Support</span>
+                    <span class="summary-value">{{ parental_support_label }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Ethnicity</span>
+                    <span class="summary-value">{{ ethnicity }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Private Tutoring</span>
+                    <span class="summary-value">{{ private_tutoring_label }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Extracurricular</span>
+                    <span class="summary-value">{{ extracurricular_summary }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ACTION BUTTONS ===== -->
+        <div class="action-buttons">
+            <a href="/" class="predict-again-btn">🔁 Predict Again</a>
+            <button onclick="window.print()" class="print-btn">🖨️ Print Result</button>
+        </div>
+
+        <p class="footer-text">Capstone Project AIML 2026 | MNNIT Allahabad</p>
+    </div>
+</body>
+</html>
